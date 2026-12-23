@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pradeep.cloud — Pradeep Kumar Singh | Cloud & Platform Engineer</title>
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="author" content="Pradeep Kumar Singh" />
+  <meta name="description" content="Pradeep Kumar Singh — DevOps Technical Lead with 14+ years of experience across AWS, GCP, Kubernetes, Terraform, CI/CD, production reliability and AI-assisted operations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pradeep Kumar Singh | DevOps Technical Lead" />
+  <meta property="og:description" content="Cloud and platform engineering, production reliability, release automation and AI-assisted operations across AWS and GCP." />
+  <meta property="og:url" content="https://singh-pradeep2704.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Pradeep Kumar Singh | DevOps Technical Lead — Cloud, Platform &amp; AI Operations</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -40,846 +45,237 @@
       background-image:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.06), transparent 35%),
         radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.06), transparent 35%),
-        linear-gradient(rgba(31, 41, 55, 0.28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(31, 41, 55, 0.28) 1px, transparent 1px);
+        linear-gradient(rgba(31, 41, 55, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 41, 55, 0.24) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
-
-    .bento-card {
-      background-color: rgba(17, 24, 39, 0.92);
+    .panel {
+      background: rgba(17, 24, 39, 0.94);
       border: 1px solid #1F2937;
       border-radius: 1rem;
       backdrop-filter: blur(8px);
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
-
-    .bento-card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.14);
-    }
-
-    .bento-interactive:hover {
-      transform: translateY(-2px);
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
-      }
-      70% {
-        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
-      }
-    }
-
-    .status-pulse {
-      animation: pulse-dot 2s infinite;
-    }
-
-    /* Subtle scrollbar for modal & code blocks */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0B0F19;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1F2937;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #374151;
+    .panel-hover { transition: border-color .2s ease, transform .2s ease; }
+    .panel-hover:hover { border-color: rgba(56,189,248,.5); transform: translateY(-2px); }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .chevron { transition: transform .2s ease; }
+    :focus-visible { outline: 2px solid #38BDF8; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-emerald-500/40 bg-cardBg px-4 py-3 text-sm font-medium text-emerald-300 shadow-2xl transition-all duration-300"
-    role="status"
-    aria-live="polite"
-  >
-    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-message">Email copied to clipboard!</span>
-  </div>
-
-  <!-- Top Status Bar / Header -->
-  <header class="sticky top-0 z-40 border-b border-cardBorder/80 bg-bgBase/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-      <!-- Brand -->
-      <a href="#overview" class="flex items-center gap-3 group">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 font-mono text-sm font-bold text-cyanAccent">
-          PS
-        </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="font-mono text-sm font-semibold tracking-tight text-white group-hover:text-cyanAccent transition-colors">
-              pradeep.cloud
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emeraldAccent">
-              <span class="h-1.5 w-1.5 rounded-full bg-emeraldAccent status-pulse"></span>
-              SYSTEM: ONLINE
-            </span>
-          </div>
-          <span class="hidden sm:inline font-mono text-[11px] text-gray-400">
-            region: ap-south-1 (Greater Noida West / Noida)
-          </span>
-        </div>
+<body class="font-sans antialiased min-h-screen">
+  <header class="sticky top-0 z-40 border-b border-cardBorder/80 bg-bgBase/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3" aria-label="Pradeep Kumar Singh — home">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 font-mono text-sm font-bold text-cyanAccent">PS</span>
+        <span>
+          <span class="block font-mono text-sm font-semibold text-white">Pradeep Kumar Singh</span>
+          <span class="block text-[11px] text-gray-400">DevOps Technical Lead · Noida, India</span>
+        </span>
       </a>
-
-      <!-- Quick Nav -->
-      <nav class="hidden md:flex items-center gap-1 rounded-xl border border-cardBorder bg-cardBg/70 p-1">
-        <a href="#overview" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">Overview</a>
-        <a href="#architecture" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">Architecture</a>
-        <a href="#tech-stack" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">Tech Stack</a>
-        <a href="#home-lab" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">Home Lab</a>
-        <a href="#contact" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">Contact</a>
+      <nav aria-label="Main navigation" class="flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-cardBorder bg-cardBg/70 p-1 text-xs">
+        <a href="#about" class="whitespace-nowrap rounded-lg px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white">About</a>
+        <a href="#projects" class="whitespace-nowrap rounded-lg px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white">Projects</a>
+        <a href="#experience" class="whitespace-nowrap rounded-lg px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white">Experience</a>
+        <a href="#skills" class="whitespace-nowrap rounded-lg px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white">Skills</a>
+        <a href="#contact" class="whitespace-nowrap rounded-lg px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white">Contact</a>
       </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <button
-          id="copy-email-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-cardBorder bg-cardBg px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-cyanAccent/50 hover:text-cyanAccent transition-colors"
-        >
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Copy Email</span>
-        </button>
-        <a
-          href="https://github.com/YOUR_USERNAME"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-cyanAccent/40 bg-cyanAccent/10 px-3 py-1.5 text-xs font-semibold text-cyanAccent hover:bg-cyanAccent/20 transition-colors"
-        >
-          <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </div>
     </div>
   </header>
 
-  <!-- Main Dashboard Container -->
-  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-
-    <!-- Section 1: Hero Bento Tile + Quick Telemetry Card -->
-    <section id="overview" class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      <!-- Wide Hero Tile -->
-      <div class="bento-card relative overflow-hidden p-6 sm:p-8 lg:col-span-8 flex flex-col justify-between">
+  <main id="top" class="mx-auto w-full max-w-7xl space-y-7 px-4 py-8 sm:px-6 lg:px-8">
+    <section id="about" class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div class="panel relative overflow-hidden p-6 sm:p-8 lg:col-span-8">
         <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyanAccent/10 blur-3xl"></div>
-        <div class="relative z-10 space-y-4">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-gray-400">
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-cyanAccent">role::platform_engineer</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5">loc::noida_in</span>
-            <span class="rounded border border-emeraldAccent/30 bg-emeraldAccent/10 px-2 py-0.5 text-emeraldAccent">multi_cloud::active</span>
+        <div class="relative space-y-5">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-gray-400">
+            <span class="rounded border border-cardBorder bg-bgBase px-2 py-1 text-cyanAccent">DEVOPS_TECHNICAL_LEAD</span>
+            <span class="rounded border border-cardBorder bg-bgBase px-2 py-1">AWS · GCP</span>
+            <span class="rounded border border-emeraldAccent/30 bg-emeraldAccent/10 px-2 py-1 text-emeraldAccent">14+ YEARS EXPERIENCE</span>
           </div>
-
           <div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Pradeep Kumar Singh
-            </h1>
-            <p class="mt-2 text-lg font-medium text-cyanAccent sm:text-xl">
-              Cloud Infrastructure, DevOps &amp; Platform Engineer
-            </p>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">Pradeep Kumar Singh</h1>
+            <p class="mt-3 text-lg font-semibold text-cyanAccent sm:text-xl">DevOps Technical Lead | Cloud, Platform &amp; AI Operations</p>
           </div>
-
-          <p class="max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Designing resilient multi-cloud platforms across <strong class="text-white">AWS &amp; GCP</strong>, automating <strong class="text-white">Kubernetes &amp; Terraform</strong> infrastructure, and building AI-assisted operational tooling that improves reliability, security posture, and engineering velocity.
+          <p class="max-w-3xl text-sm leading-7 text-gray-300 sm:text-base">
+            I build and operate production platforms across <strong class="text-white">AWS and GCP</strong>, with a focus on Kubernetes, Terraform, governed CI/CD, release engineering, observability and operational reliability. I also design <strong class="text-white">AI-assisted operations</strong> by connecting LLM-backed agents, MCP services and engineering systems.
           </p>
-        </div>
-
-        <div class="relative z-10 mt-6 flex flex-wrap items-center gap-2.5 pt-4 border-t border-cardBorder/80">
-          <span class="inline-flex items-center gap-1.5 rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 px-3 py-1 font-mono text-xs font-medium text-cyanAccent">
-            <span class="h-1.5 w-1.5 rounded-full bg-cyanAccent"></span>AWS &amp; GCP
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-3 py-1 font-mono text-xs font-medium text-purpleAccent">
-            <span class="h-1.5 w-1.5 rounded-full bg-purpleAccent"></span>Kubernetes &amp; Helm
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-lg border border-emeraldAccent/30 bg-emeraldAccent/10 px-3 py-1 font-mono text-xs font-medium text-emeraldAccent">
-            <span class="h-1.5 w-1.5 rounded-full bg-emeraldAccent"></span>Terraform IaC
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-lg border border-amberAccent/30 bg-amberAccent/10 px-3 py-1 font-mono text-xs font-medium text-amberAccent">
-            <span class="h-1.5 w-1.5 rounded-full bg-amberAccent"></span>GitLab CI/CD
-          </span>
+          <div class="flex flex-wrap gap-2 border-t border-cardBorder/80 pt-5">
+            <span class="rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 px-3 py-1.5 font-mono text-xs text-cyanAccent">AWS &amp; GCP</span>
+            <span class="rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-3 py-1.5 font-mono text-xs text-purpleAccent">Kubernetes &amp; Helm</span>
+            <span class="rounded-lg border border-emeraldAccent/30 bg-emeraldAccent/10 px-3 py-1.5 font-mono text-xs text-emeraldAccent">Terraform &amp; Ansible</span>
+            <span class="rounded-lg border border-amberAccent/30 bg-amberAccent/10 px-3 py-1.5 font-mono text-xs text-amberAccent">GitLab CI/CD</span>
+            <span class="rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-3 py-1.5 font-mono text-xs text-purpleAccent">LLM &amp; MCP</span>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://github.com/singh-pradeep2704" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-cyanAccent/40 bg-cyanAccent/10 px-4 py-2 text-sm font-semibold text-cyanAccent hover:bg-cyanAccent/20">GitHub Profile</a>
+            <a href="mailto:singh.pradeep2704@gmail.com" class="rounded-lg border border-cardBorder bg-cardBg px-4 py-2 text-sm font-semibold text-gray-200 hover:border-emeraldAccent/50 hover:text-emeraldAccent">Email Me</a>
+          </div>
         </div>
       </div>
 
-      <!-- Right Side Console Status Tile -->
-      <div class="bento-card p-6 lg:col-span-4 flex flex-col justify-between">
+      <aside class="panel flex flex-col justify-between p-6 lg:col-span-4" aria-label="Professional focus">
         <div>
           <div class="flex items-center justify-between border-b border-cardBorder pb-3">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-400">
-              Platform Telemetry
-            </span>
-            <span class="font-mono text-[11px] text-emeraldAccent">99.9% focus</span>
+            <span class="eyebrow text-xs text-gray-400">Engineering Profile</span>
+            <span class="font-mono text-[11px] text-emeraldAccent">FOCUS AREAS</span>
           </div>
-          <div class="mt-4 space-y-3 font-mono text-xs">
-            <div class="flex items-center justify-between rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-2">
-              <span class="text-gray-400">Primary Clouds</span>
-              <span class="text-cyanAccent font-medium">AWS / GCP</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-2">
-              <span class="text-gray-400">Orchestration</span>
-              <span class="text-purpleAccent font-medium">EKS • GKE • Fargate</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-2">
-              <span class="text-gray-400">Automation Hub</span>
-              <span class="text-emeraldAccent font-medium">iac-snapops (MCP)</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-2">
-              <span class="text-gray-400">Security &amp; Obs</span>
-              <span class="text-amberAccent font-medium">Vault • WAF • Datadog</span>
-            </div>
+          <dl class="mt-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between gap-4 rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-3"><dt class="text-gray-400">Cloud platforms</dt><dd class="text-right text-cyanAccent">AWS / GCP</dd></div>
+            <div class="flex items-center justify-between gap-4 rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-3"><dt class="text-gray-400">Orchestration</dt><dd class="text-right text-purpleAccent">EKS / GKE</dd></div>
+            <div class="flex items-center justify-between gap-4 rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-3"><dt class="text-gray-400">Automation</dt><dd class="text-right text-emeraldAccent">IaC / CI/CD</dd></div>
+            <div class="flex items-center justify-between gap-4 rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-3"><dt class="text-gray-400">AI operations</dt><dd class="text-right text-amberAccent">LLM / MCP</dd></div>
+            <div class="flex items-center justify-between gap-4 rounded-lg border border-cardBorder bg-bgBase/80 px-3 py-3"><dt class="text-gray-400">Observability</dt><dd class="text-right text-gray-200">Datadog / Langfuse</dd></div>
+          </dl>
+        </div>
+        <p class="mt-5 rounded-lg border border-cardBorder bg-bgBase/60 p-3 text-xs leading-6 text-gray-400">Engineering approach: automate repeatable work, make releases predictable, and keep production changes observable and controlled.</p>
+      </aside>
+    </section>
+
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Career highlights">
+      <article class="panel p-5"><p class="eyebrow text-[10px] text-gray-400">Experience</p><p class="mt-2 text-2xl font-bold text-white">14+ Years</p><p class="mt-1 text-xs leading-5 text-gray-400">Continuous professional experience since May 2012</p></article>
+      <article class="panel p-5"><p class="eyebrow text-[10px] text-gray-400">Cloud</p><p class="mt-2 text-2xl font-bold text-white">AWS &amp; GCP</p><p class="mt-1 text-xs leading-5 text-gray-400">Cloud infrastructure, Kubernetes and managed data platforms</p></article>
+      <article class="panel p-5"><p class="eyebrow text-[10px] text-gray-400">AI Operations</p><p class="mt-2 text-2xl font-bold text-white">20+ MCP Tools</p><p class="mt-1 text-xs leading-5 text-gray-400">Operational integrations with an LLM-backed agent and UI</p></article>
+      <article class="panel p-5"><p class="eyebrow text-[10px] text-gray-400">Delivery</p><p class="mt-2 text-2xl font-bold text-white">Release Ownership</p><p class="mt-1 text-xs leading-5 text-gray-400">Release execution, production validation and support</p></article>
+    </section>
+
+    <section id="projects" class="space-y-4">
+      <div>
+        <p class="eyebrow text-xs text-cyanAccent">Selected Work</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Featured Projects &amp; Engineering Case Studies</h2>
+        <p class="mt-2 max-w-3xl text-sm leading-6 text-gray-400">A representative view of platform, automation, reliability and AI engineering work. Some examples describe architecture and production-readiness activities rather than standalone public repositories.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <details class="panel panel-hover group p-6">
+          <summary class="flex items-start justify-between gap-4">
+            <div><span class="eyebrow text-[10px] text-emeraldAccent">AI · MCP · AWS</span><h3 class="mt-2 text-lg font-bold text-white">AI-Assisted Operations Platform</h3><p class="mt-2 text-sm leading-6 text-gray-300">Designed and deployed an MCP server with 20+ tools, integrated with an LLM-backed agent, AI orchestrator and browser UI.</p></div>
+            <span class="chevron pt-1 text-cyanAccent" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="mt-5 border-t border-cardBorder pt-4 text-sm leading-6 text-gray-300">
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Built with Python and FastMCP, deployed on AWS Bedrock AgentCore Runtime.</li>
+              <li>Connected operational context from DynamoDB, ServiceNow, Datadog and Jira.</li>
+              <li>Integrated the UI and AI orchestrator with the LLM agent and MCP service.</li>
+              <li>Focused on reducing manual investigation and making operational information easier to retrieve through a consistent interface.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-cyanAccent"><span class="rounded bg-bgBase px-2 py-1">Python</span><span class="rounded bg-bgBase px-2 py-1">FastMCP</span><span class="rounded bg-bgBase px-2 py-1">Bedrock AgentCore</span><span class="rounded bg-bgBase px-2 py-1">LLM Agents</span><span class="rounded bg-bgBase px-2 py-1">DynamoDB</span><span class="rounded bg-bgBase px-2 py-1">Datadog</span></div>
           </div>
-        </div>
-        <div class="mt-4 rounded-lg border border-cardBorder bg-bgBase/60 p-3 font-mono text-[11px] text-gray-400">
-          <span class="text-emeraldAccent">$</span> terraform plan -var-file="prod.tfvars"<br />
-          <span class="text-gray-500">→ No drift detected. Platform healthy.</span>
-        </div>
+        </details>
+
+        <details class="panel panel-hover group p-6">
+          <summary class="flex items-start justify-between gap-4">
+            <div><span class="eyebrow text-[10px] text-cyanAccent">AWS · GCP · KUBERNETES</span><h3 class="mt-2 text-lg font-bold text-white">Multi-Cloud Platform Engineering</h3><p class="mt-2 text-sm leading-6 text-gray-300">Engineering cloud-native execution and data-platform patterns across AWS and Google Cloud.</p></div>
+            <span class="chevron pt-1 text-cyanAccent" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="mt-5 border-t border-cardBorder pt-4 text-sm leading-6 text-gray-300">
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Operate Kubernetes workloads across Amazon EKS and GKE Autopilot, with supporting ECS Fargate and Cloud Run Jobs patterns.</li>
+              <li>Work with Terraform-managed cloud infrastructure, private networking and container image promotion.</li>
+              <li>Contribute to high-availability GCP Cloud SQL for MySQL architecture, including active/passive regional design.</li>
+              <li>Support stateful services and data platforms spanning MySQL, PostgreSQL, Cassandra and DynamoDB.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-cyanAccent"><span class="rounded bg-bgBase px-2 py-1">AWS</span><span class="rounded bg-bgBase px-2 py-1">GCP</span><span class="rounded bg-bgBase px-2 py-1">EKS</span><span class="rounded bg-bgBase px-2 py-1">GKE</span><span class="rounded bg-bgBase px-2 py-1">Terraform</span><span class="rounded bg-bgBase px-2 py-1">Cloud SQL</span></div>
+          </div>
+        </details>
+
+        <details class="panel panel-hover group p-6">
+          <summary class="flex items-start justify-between gap-4">
+            <div><span class="eyebrow text-[10px] text-amberAccent">CI/CD · RELEASE ENGINEERING</span><h3 class="mt-2 text-lg font-bold text-white">Governed Delivery &amp; Release Automation</h3><p class="mt-2 text-sm leading-6 text-gray-300">Standardized infrastructure and application delivery through reusable automation and controlled environment promotion.</p></div>
+            <span class="chevron pt-1 text-cyanAccent" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="mt-5 border-t border-cardBorder pt-4 text-sm leading-6 text-gray-300">
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Build and maintain GitLab CI/CD workflows for validation, packaging, image promotion and deployment.</li>
+              <li>Use Terraform and Ansible to make infrastructure and configuration changes repeatable.</li>
+              <li>Work with container registries and image-copy workflows, including Skopeo-based promotion.</li>
+              <li>Execute release cycles with environment governance, deployment validation and post-release support.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-cyanAccent"><span class="rounded bg-bgBase px-2 py-1">GitLab CI/CD</span><span class="rounded bg-bgBase px-2 py-1">Terraform</span><span class="rounded bg-bgBase px-2 py-1">Ansible</span><span class="rounded bg-bgBase px-2 py-1">Skopeo</span><span class="rounded bg-bgBase px-2 py-1">Helm</span></div>
+          </div>
+        </details>
+
+        <details class="panel panel-hover group p-6">
+          <summary class="flex items-start justify-between gap-4">
+            <div><span class="eyebrow text-[10px] text-purpleAccent">SRE · OBSERVABILITY · SECOPS</span><h3 class="mt-2 text-lg font-bold text-white">Production Reliability &amp; Observability</h3><p class="mt-2 text-sm leading-6 text-gray-300">Troubleshooting and operational engineering across cloud infrastructure, Kubernetes, databases, identity and telemetry.</p></div>
+            <span class="chevron pt-1 text-cyanAccent" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="mt-5 border-t border-cardBorder pt-4 text-sm leading-6 text-gray-300">
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Investigate production incidents across EKS, Kubernetes networking, Helm releases and container workloads.</li>
+              <li>Work with Datadog log pipelines, structured JSON parsing, Grok remappers and alerting.</li>
+              <li>Implement and troubleshoot secrets and identity integrations using HashiCorp Vault, JWT authentication and Keycloak.</li>
+              <li>Contribute to LLM application observability and self-hosted Langfuse production-readiness planning.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-cyanAccent"><span class="rounded bg-bgBase px-2 py-1">Datadog</span><span class="rounded bg-bgBase px-2 py-1">Vault</span><span class="rounded bg-bgBase px-2 py-1">Keycloak</span><span class="rounded bg-bgBase px-2 py-1">Langfuse</span><span class="rounded bg-bgBase px-2 py-1">EKS</span></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- Section 2: Live-Style Metric Tiles (4-column grid) -->
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="bento-card p-5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Multi-Cloud</span>
-          <span class="h-2 w-2 rounded-full bg-cyanAccent"></span>
-        </div>
-        <p class="mt-2 text-2xl font-bold text-white">AWS &amp; GCP</p>
-        <p class="mt-1 text-xs text-gray-400 leading-relaxed">
-          EKS, GKE Autopilot, ECS Fargate &amp; Cloud Run Jobs
-        </p>
-      </div>
-
-      <div class="bento-card p-5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">IaC &amp; Automation</span>
-          <span class="h-2 w-2 rounded-full bg-emeraldAccent"></span>
-        </div>
-        <p class="mt-2 text-2xl font-bold text-white">Terraform &amp; CI</p>
-        <p class="mt-1 text-xs text-gray-400 leading-relaxed">
-          Governed Dev/Stage/Prod GitLab CI/CD pipelines
-        </p>
-      </div>
-
-      <div class="bento-card p-5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">MCP Server Tools</span>
-          <span class="h-2 w-2 rounded-full bg-amberAccent"></span>
-        </div>
-        <p class="mt-2 text-2xl font-bold text-white">20+ Tools</p>
-        <p class="mt-1 text-xs text-gray-400 leading-relaxed">
-          iac-snapops integrating DynamoDB, ServiceNow, Datadog, Jira
-        </p>
-      </div>
-
-      <div class="bento-card p-5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Leadership</span>
-          <span class="h-2 w-2 rounded-full bg-purpleAccent"></span>
-        </div>
-        <p class="mt-2 text-2xl font-bold text-white">Tech Interviewer</p>
-        <p class="mt-1 text-xs text-gray-400 leading-relaxed">
-          Platform hiring panel &amp; on-call production support
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 3: Featured Case Studies / Architecture Grid -->
-    <section id="architecture" class="space-y-4">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-cyanAccent">Case Studies &amp; Blueprints</span>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Featured Architecture</h2>
-        </div>
-
-        <!-- Filter Controls -->
-        <div class="flex flex-wrap gap-1.5 rounded-xl border border-cardBorder bg-cardBg p-1" role="tablist" aria-label="Filter projects">
-          <button data-filter="all" class="filter-btn rounded-lg bg-cyanAccent/15 px-3 py-1.5 text-xs font-semibold text-cyanAccent transition-colors">
-            All
-          </button>
-          <button data-filter="cloud" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors">
-            Cloud &amp; IaC
-          </button>
-          <button data-filter="automation" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors">
-            Automation
-          </button>
-          <button data-filter="homelab" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors">
-            Home Lab
-          </button>
-        </div>
-      </div>
-
-      <div id="projects-grid" class="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <!-- Card 1: Serverless Doc Portal -->
-        <article
-          data-category="cloud"
-          data-project="tac-docs"
-          class="project-card bento-card bento-interactive cursor-pointer p-6 flex flex-col justify-between"
-        >
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-cyanAccent/30 bg-cyanAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyanAccent">
-                iac-tac-docs
-              </span>
-              <span class="rounded-full border border-amberAccent/30 bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-amberAccent">
-                Phase 2: Cognito &amp; SSO
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Serverless Doc Portal</h3>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              Deployed Antora-based <code class="font-mono text-xs text-cyanAccent">tac-doc-portal</code> onto AWS serverless infrastructure using Terraform with strict edge security and automated container promotion.
-            </p>
-
-            <!-- Mini SVG Architecture Flow Diagram -->
-            <div class="mt-3 rounded-xl border border-cardBorder bg-bgBase/90 p-3 overflow-x-auto">
-              <svg viewBox="0 0 640 72" class="w-full min-w-[460px] h-auto" aria-label="Serverless Doc Portal flow diagram">
-                <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
-                  </marker>
-                </defs>
-                <!-- Nodes -->
-                <rect x="4" y="14" width="92" height="44" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.6" />
-                <text x="50" y="33" text-anchor="middle" fill="#F3F4F6" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">GitLab CI</text>
-                <text x="50" y="47" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="8">/ Skopeo</text>
-
-                <line x1="96" y1="36" x2="114" y2="36" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
-
-                <rect x="118" y="14" width="66" height="44" rx="8" fill="#111827" stroke="#1F2937" />
-                <text x="151" y="40" text-anchor="middle" fill="#F3F4F6" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ECR</text>
-
-                <line x1="184" y1="36" x2="202" y2="36" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
-
-                <rect x="206" y="14" width="90" height="44" rx="8" fill="#111827" stroke="#10B981" stroke-opacity="0.7" />
-                <text x="251" y="33" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">ECS Fargate</text>
-                <text x="251" y="47" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="7.5">Serverless</text>
-
-                <line x1="296" y1="36" x2="314" y2="36" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
-
-                <rect x="318" y="14" width="84" height="44" rx="8" fill="#111827" stroke="#1F2937" />
-                <text x="360" y="33" text-anchor="middle" fill="#F3F4F6" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">Internal ALB</text>
-                <text x="360" y="47" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="7.5">Private</text>
-
-                <line x1="402" y1="36" x2="420" y2="36" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
-
-                <rect x="424" y="14" width="114" height="44" rx="8" fill="#111827" stroke="#818CF8" stroke-opacity="0.7" />
-                <text x="481" y="33" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">CloudFront</text>
-                <text x="481" y="47" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="7.5">+ ACM + WAF</text>
-
-                <line x1="538" y1="36" x2="556" y2="36" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
-
-                <rect x="560" y="14" width="76" height="44" rx="8" fill="#111827" stroke="#F59E0B" stroke-opacity="0.7" />
-                <text x="598" y="40" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">Route 53</text>
-              </svg>
-            </div>
+    <section id="experience" class="space-y-4">
+      <div><p class="eyebrow text-xs text-cyanAccent">Career Overview</p><h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Professional Experience</h2></div>
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <article class="panel space-y-4 p-6 lg:col-span-8">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cardBorder pb-4">
+            <div><h3 class="text-lg font-bold text-white">DevOps Technical Lead</h3><p class="mt-1 text-sm text-cyanAccent">Thales DIS Technology India Pvt Ltd</p></div>
+            <span class="rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 px-3 py-1 font-mono text-xs text-emeraldAccent">Apr 2016 — Present</span>
           </div>
-
-          <div class="mt-4 flex items-center justify-between border-t border-cardBorder/80 pt-3">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-gray-400">
-              <span>Terraform</span> • <span>AWS WAF</span> • <span>ECS Fargate</span>
-            </div>
-            <span class="font-mono text-xs text-cyanAccent">Inspect →</span>
-          </div>
-        </article>
-
-        <!-- Card 2: SnapOps MCP Server -->
-        <article
-          data-category="automation"
-          data-project="snapops"
-          class="project-card bento-card bento-interactive cursor-pointer p-6 flex flex-col justify-between"
-        >
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emeraldAccent">
-                iac-snapops
-              </span>
-              <span class="rounded-full border border-purpleAccent/30 bg-purpleAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-purpleAccent">
-                20+ MCP Tools
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-white">SnapOps MCP Server</h3>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              Automation and operational efficiency platform powered by an AI orchestrator and automated release pipelines integrating ticketing, observability, and cloud state.
-            </p>
-
-            <!-- Integration Nodes -->
-            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl border border-cardBorder bg-bgBase/90 p-3 font-mono text-[11px]">
-              <div class="rounded-lg border border-cardBorder bg-cardBg px-2.5 py-2 text-center text-cyanAccent">DynamoDB</div>
-              <div class="rounded-lg border border-cardBorder bg-cardBg px-2.5 py-2 text-center text-emeraldAccent">ServiceNow</div>
-              <div class="rounded-lg border border-cardBorder bg-cardBg px-2.5 py-2 text-center text-purpleAccent">Datadog</div>
-              <div class="rounded-lg border border-cardBorder bg-cardBg px-2.5 py-2 text-center text-amberAccent">Jira</div>
-            </div>
-          </div>
-
-          <div class="mt-4 flex items-center justify-between border-t border-cardBorder/80 pt-3">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-gray-400">
-              <span>AI Orchestrator</span> • <span>MCP</span> • <span>CI/CD</span>
-            </div>
-            <span class="font-mono text-xs text-cyanAccent">Inspect →</span>
-          </div>
-        </article>
-
-        <!-- Card 3: Cross-Cloud Test Runner Strategy -->
-        <article
-          data-category="cloud"
-          data-project="test-runner"
-          class="project-card bento-card bento-interactive cursor-pointer p-6 flex flex-col justify-between"
-        >
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-purpleAccent/30 bg-purpleAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-purpleAccent">
-                AWS + GCP Parity
-              </span>
-              <span class="rounded-full border border-cardBorder bg-bgBase px-2.5 py-0.5 font-mono text-[10px] text-gray-300">
-                Direct VPC Egress
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Cross-Cloud Test Runner Strategy</h3>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              Unified architecture for running containerized automation test suites against APIs on AWS EKS and GCP GKE Autopilot using shared image contracts and S3/GCS reporting.
-            </p>
-
-            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl border border-cardBorder bg-bgBase/90 p-3 font-mono text-[11px]">
-              <div class="rounded-lg border border-cyanAccent/30 bg-cardBg px-3 py-2">
-                <span class="text-cyanAccent font-semibold">AWS Path</span>
-                <p class="mt-0.5 text-gray-400">ECS Fargate RunTask → EKS API → S3 Reports</p>
-              </div>
-              <div class="rounded-lg border border-emeraldAccent/30 bg-cardBg px-3 py-2">
-                <span class="text-emeraldAccent font-semibold">GCP Path</span>
-                <p class="mt-0.5 text-gray-400">Cloud Run Jobs → GKE Autopilot → GCS</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4 flex items-center justify-between border-t border-cardBorder/80 pt-3">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-gray-400">
-              <span>EKS</span> • <span>GKE Autopilot</span> • <span>Docker</span>
-            </div>
-            <span class="font-mono text-xs text-cyanAccent">Inspect →</span>
-          </div>
-        </article>
-
-        <!-- Card 4: Database & Observability Engineering -->
-        <article
-          data-category="automation"
-          data-project="db-obs"
-          class="project-card bento-card bento-interactive cursor-pointer p-6 flex flex-col justify-between"
-        >
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-amberAccent/30 bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amberAccent">
-                HA &amp; SecOps
-              </span>
-              <span class="rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 px-2.5 py-0.5 font-mono text-[10px] text-emeraldAccent">
-                Vault JWT Auth
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-white">Database &amp; Observability Engineering</h3>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              GCP Cloud SQL MySQL high availability architecture, Datadog log parsing (structured JSON &amp; Grok remappers), HashiCorp Vault JWT authentication, and EKS/Helm troubleshooting.
-            </p>
-
-            <div class="mt-3 rounded-xl border border-cardBorder bg-bgBase/90 p-3 font-mono text-[11px] text-gray-300">
-              <div class="flex items-center justify-between text-gray-400 pb-1.5 mb-1.5 border-b border-cardBorder">
-                <span>datadog.pipeline</span>
-                <span class="text-emeraldAccent">ACTIVE</span>
-              </div>
-              <code>grok_parser → json_remapper → status_facet → vault_jwt_verify</code>
-            </div>
-          </div>
-
-          <div class="mt-4 flex items-center justify-between border-t border-cardBorder/80 pt-3">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-gray-400">
-              <span>Cloud SQL</span> • <span>Datadog</span> • <span>Vault</span>
-            </div>
-            <span class="font-mono text-xs text-cyanAccent">Inspect →</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 4: Tech Stack Matrix + Home Lab + Experience Focus -->
-    <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      <!-- Tech Stack Matrix Tile -->
-      <div id="tech-stack" class="bento-card p-6 lg:col-span-7 space-y-5">
-        <div class="flex items-center justify-between border-b border-cardBorder pb-3">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-cyanAccent">Capabilities</span>
-            <h2 class="text-xl font-bold text-white">Tech Stack Matrix</h2>
-          </div>
-          <span class="font-mono text-[11px] text-gray-400">5 domains</span>
-        </div>
-
-        <div class="space-y-4 text-xs">
-          <div>
-            <p class="mb-2 font-mono uppercase tracking-wider text-gray-400">Cloud</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 px-2.5 py-1 font-mono text-cyanAccent">AWS</span>
-              <span class="rounded-lg border border-cyanAccent/30 bg-cyanAccent/10 px-2.5 py-1 font-mono text-cyanAccent">GCP</span>
-            </div>
-          </div>
-
-          <div>
-            <p class="mb-2 font-mono uppercase tracking-wider text-gray-400">Containers &amp; Orchestration</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-2.5 py-1 font-mono text-purpleAccent">Kubernetes</span>
-              <span class="rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-2.5 py-1 font-mono text-purpleAccent">EKS</span>
-              <span class="rounded-lg border border-purpleAccent/30 bg-purpleAccent/10 px-2.5 py-1 font-mono text-purpleAccent">GKE Autopilot</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Helm</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Docker</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">ECS Fargate</span>
-            </div>
-          </div>
-
-          <div>
-            <p class="mb-2 font-mono uppercase tracking-wider text-gray-400">IaC &amp; CI/CD</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg border border-emeraldAccent/30 bg-emeraldAccent/10 px-2.5 py-1 font-mono text-emeraldAccent">Terraform</span>
-              <span class="rounded-lg border border-emeraldAccent/30 bg-emeraldAccent/10 px-2.5 py-1 font-mono text-emeraldAccent">GitLab CI/CD</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Skopeo</span>
-            </div>
-          </div>
-
-          <div>
-            <p class="mb-2 font-mono uppercase tracking-wider text-gray-400">Security &amp; Observability</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg border border-amberAccent/30 bg-amberAccent/10 px-2.5 py-1 font-mono text-amberAccent">HashiCorp Vault</span>
-              <span class="rounded-lg border border-amberAccent/30 bg-amberAccent/10 px-2.5 py-1 font-mono text-amberAccent">AWS WAF</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Datadog</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Amazon SES</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Langfuse</span>
-            </div>
-          </div>
-
-          <div>
-            <p class="mb-2 font-mono uppercase tracking-wider text-gray-400">Databases &amp; OS</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">PostgreSQL</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">MySQL</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">DynamoDB</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Cassandra</span>
-              <span class="rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-gray-200">Linux</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Home Lab + Experience & Interview Focus -->
-      <div class="lg:col-span-5 flex flex-col gap-5">
-        <!-- Home Lab Tile -->
-        <div id="home-lab" class="bento-card p-6 space-y-3" data-homelab-card="true">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cardBorder pb-3">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-wider text-emeraldAccent">Home Lab &amp; Hardware</span>
-              <h2 class="text-lg font-bold text-white">Personal Lab</h2>
-            </div>
-            <span class="rounded-full border border-amberAccent/30 bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-amberAccent">
-              Strict Separation from Work
-            </span>
-          </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            Hands-on experimentation with self-hosted infrastructure, GPIO automation, and local smart home orchestration.
-          </p>
-          <ul class="space-y-2 text-xs text-gray-300 pt-1">
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emeraldAccent"></span>
-              <span><strong class="text-white">Compute:</strong> Raspberry Pi 5 home server &amp; spare Xiaomi Redmi Note 4 node</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyanAccent"></span>
-              <span><strong class="text-white">Automation:</strong> Home Assistant dashboard, NAS storage &amp; GPIO hardware automation</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-purpleAccent"></span>
-              <span><strong class="text-white">Smart Home:</strong> Atomberg smart BLDC fans, smart plugs/bulbs &amp; Alexa integration</span>
-            </li>
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-gray-300">
+            <li>Own and execute production release activities, including deployment coordination, environment promotion, validation and post-release support.</li>
+            <li>Build and operate AWS and GCP infrastructure using Terraform, Kubernetes, Helm and GitLab CI/CD.</li>
+            <li>Support production reliability through observability, incident investigation and L3 troubleshooting across cloud and Kubernetes platforms.</li>
+            <li>Designed and deployed MCP-based operational tooling, integrating an LLM-backed agent, orchestrator and UI with engineering data sources.</li>
+            <li>Contribute to technical hiring and engineering evaluation through DevOps-focused interviews.</li>
           </ul>
-        </div>
-
-        <!-- Experience & Interview Focus Tile -->
-        <div class="bento-card p-6 space-y-3 flex-1">
-          <div class="flex items-center justify-between border-b border-cardBorder pb-3">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-wider text-purpleAccent">Hiring &amp; Mentorship</span>
-              <h2 class="text-lg font-bold text-white">Experience &amp; Interview Focus</h2>
-            </div>
-            <span class="font-mono text-[11px] text-gray-400">Panel</span>
+        </article>
+        <article class="panel space-y-4 p-6 lg:col-span-4">
+          <div><p class="eyebrow text-[10px] text-gray-400">Earlier Experience</p><h3 class="mt-1 text-lg font-bold text-white">Engineering Foundations</h3></div>
+          <div class="space-y-4 text-sm">
+            <div><p class="font-semibold text-white">Smartchip Pvt Ltd</p><p class="text-xs text-gray-400">Sep 2015 — Mar 2016</p></div>
+            <div><p class="font-semibold text-white">Safetylabs Inc.</p><p class="text-xs text-gray-400">May 2012 — Aug 2015</p></div>
           </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            Evaluating engineering candidates on real-world production fundamentals, systems thinking, and multi-cloud operations:
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">Linux</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">Kubernetes</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">PostgreSQL</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">Networking</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">OS</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">Terraform</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">SecOps</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">WAF</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">DR</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-gray-200">CI/CD</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-cyanAccent">AWS</span>
-            <span class="rounded border border-cardBorder bg-bgBase px-2 py-0.5 text-cyanAccent">GCP</span>
-          </div>
-        </div>
+          <p class="border-t border-cardBorder pt-3 text-xs leading-5 text-gray-400">Continuous professional experience from May 2012 onward.</p>
+        </article>
       </div>
+    </section>
+
+    <section id="skills" class="space-y-4">
+      <div><p class="eyebrow text-xs text-cyanAccent">Technical Capabilities</p><h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Technology Stack</h2></div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <article class="panel p-5"><h3 class="font-semibold text-white">Cloud &amp; Infrastructure</h3><p class="mt-3 text-sm leading-6 text-gray-300">AWS, GCP, VPC, IAM, ECS, EKS, GKE Autopilot, Cloud Run Jobs, Cloud SQL, S3, GCS, ECR, Artifact Registry</p></article>
+        <article class="panel p-5"><h3 class="font-semibold text-white">Containers &amp; Orchestration</h3><p class="mt-3 text-sm leading-6 text-gray-300">Kubernetes, Helm, Docker, ECS Fargate, container registries, networking and workload troubleshooting</p></article>
+        <article class="panel p-5"><h3 class="font-semibold text-white">Infrastructure &amp; Delivery</h3><p class="mt-3 text-sm leading-6 text-gray-300">Terraform, Ansible, GitLab CI/CD, Skopeo, Bash, Python, release automation and environment promotion</p></article>
+        <article class="panel p-5"><h3 class="font-semibold text-white">AI Engineering</h3><p class="mt-3 text-sm leading-6 text-gray-300">MCP, FastMCP, AWS Bedrock AgentCore Runtime, LLM agents, AI orchestration, Langfuse</p></article>
+        <article class="panel p-5"><h3 class="font-semibold text-white">Security &amp; Observability</h3><p class="mt-3 text-sm leading-6 text-gray-300">HashiCorp Vault, JWT, Keycloak, AWS WAF, Datadog, structured logging, tracing and incident response</p></article>
+        <article class="panel p-5"><h3 class="font-semibold text-white">Data Platforms &amp; Operating Systems</h3><p class="mt-3 text-sm leading-6 text-gray-300">MySQL, PostgreSQL, Cassandra, DynamoDB, Linux and cloud-managed database operations</p></article>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <article class="panel p-6 lg:col-span-7">
+        <p class="eyebrow text-xs text-emeraldAccent">Education</p>
+        <h2 class="mt-1 text-lg font-bold text-white">Bachelor of Technology — Computer Science &amp; Engineering</h2>
+        <p class="mt-2 text-sm text-gray-300">Meerut Institute of Engineering and Technology · 2007–2011</p>
+        <p class="mt-1 text-xs text-gray-400">Dr. A.P.J. Abdul Kalam Technical University (formerly GBTU)</p>
+      </article>
+      <article class="panel p-6 lg:col-span-5">
+        <p class="eyebrow text-xs text-purpleAccent">Technical Leadership</p>
+        <h2 class="mt-1 text-lg font-bold text-white">Engineering &amp; Mentoring</h2>
+        <p class="mt-2 text-sm leading-6 text-gray-300">Production-focused engineering, release coordination, incident analysis, knowledge sharing and interviewing across Linux, Kubernetes, cloud, networking, IaC and CI/CD fundamentals.</p>
+      </article>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer id="contact" class="mt-8 border-t border-cardBorder bg-bgBase/90">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-gray-400">
-        <span class="font-mono text-gray-200">© 2026 Pradeep Kumar Singh</span>
-        <span class="hidden sm:inline text-cardBorder">|</span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-cardBorder bg-cardBg px-2.5 py-0.5 font-mono text-[11px] text-gray-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-purpleAccent"></span>
-          Theme: Dark Ops
-        </span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <a
-          href="https://github.com/YOUR_USERNAME"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs font-medium text-gray-300 hover:text-cyanAccent transition-colors"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://linkedin.com/in/YOUR_USERNAME"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs font-medium text-gray-300 hover:text-cyanAccent transition-colors"
-        >
-          LinkedIn
-        </a>
-        <button
-          id="footer-email-btn"
-          type="button"
-          class="rounded-lg border border-cardBorder bg-cardBg px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-emeraldAccent/50 hover:text-emeraldAccent transition-colors"
-        >
-          Copy Email
-        </button>
-      </div>
+  <footer id="contact" class="mt-10 border-t border-cardBorder bg-bgBase/90">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div><p class="font-semibold text-white">Pradeep Kumar Singh</p><p class="mt-1 text-xs text-gray-400">DevOps Technical Lead · Cloud, Platform &amp; AI Operations</p></div>
+      <div class="flex flex-wrap items-center gap-4 text-xs"><a class="text-gray-300 hover:text-cyanAccent" href="https://github.com/singh-pradeep2704" target="_blank" rel="noopener noreferrer">GitHub</a><a class="text-gray-300 hover:text-cyanAccent" href="mailto:singh.pradeep2704@gmail.com">singh.pradeep2704@gmail.com</a><span class="text-gray-500">© 2026</span></div>
     </div>
   </footer>
-
-  <!-- Interactive Case Study Detail Modal -->
-  <div
-    id="project-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="bento-card relative w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-cyanAccent/40">
-      <button
-        id="modal-close"
-        type="button"
-        aria-label="Close modal"
-        class="absolute right-4 top-4 rounded-lg border border-cardBorder bg-bgBase p-2 text-gray-400 hover:text-white hover:border-gray-600 transition-colors"
-      >
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M18 6 6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-
-      <div id="modal-badge" class="inline-flex rounded-full border border-cyanAccent/30 bg-cyanAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyanAccent"></div>
-      <h3 id="modal-title" class="mt-3 text-2xl font-bold text-white pr-8"></h3>
-      <p id="modal-summary" class="mt-2 text-sm leading-relaxed text-gray-300"></p>
-
-      <div class="mt-5 space-y-2">
-        <h4 class="font-mono text-xs uppercase tracking-wider text-gray-400">Architecture Notes</h4>
-        <ul id="modal-notes" class="space-y-2 text-sm text-gray-200 list-disc list-inside"></ul>
-      </div>
-
-      <div class="mt-6 pt-4 border-t border-cardBorder flex flex-wrap gap-2" id="modal-tags"></div>
-    </div>
-  </div>
-
-  <script>
-    const EMAIL_PLACEHOLDER = 'singh.pradeep2704@gmail.com';
-
-    const PROJECT_DETAILS = {
-      'tac-docs': {
-        badge: 'iac-tac-docs • AWS Serverless',
-        title: 'Serverless Doc Portal',
-        summary: 'Deployed the Antora-based tac-doc-portal onto AWS serverless infrastructure managed entirely with Terraform.',
-        notes: [
-          'Container build and promotion pipeline via GitLab CI and Skopeo into Amazon ECR.',
-          'Runs on AWS ECS Fargate behind an Internal ALB to eliminate public container exposure.',
-          'Edge delivery through Amazon CloudFront with ACM TLS certificates, AWS WAF protections, and Route 53 DNS.',
-          'Phase 2 roadmap includes AWS Cognito and SSO integration for authenticated documentation access.'
-        ],
-        tags: ['Terraform', 'Antora', 'GitLab CI', 'Skopeo', 'ECR', 'ECS Fargate', 'Internal ALB', 'CloudFront', 'ACM', 'WAF', 'Route 53']
-      },
-      'snapops': {
-        badge: 'iac-snapops • Automation Platform',
-        title: 'SnapOps MCP Server',
-        summary: 'Centralized automation and operational efficiency platform exposing 20+ Model Context Protocol (MCP) tools.',
-        notes: [
-          'Integrates directly with DynamoDB, ServiceNow, Datadog, and Jira for unified operational workflows.',
-          'Includes an AI orchestrator layer to streamline triage, diagnostics, and routine platform requests.',
-          'Backed by automated CI/CD release pipelines for safe, repeatable tool deployments.'
-        ],
-        tags: ['MCP Server', 'AI Orchestrator', 'DynamoDB', 'ServiceNow', 'Datadog', 'Jira', 'Terraform']
-      },
-      'test-runner': {
-        badge: 'Multi-Cloud • AWS & GCP',
-        title: 'Cross-Cloud Test Runner Strategy',
-        summary: 'Unified containerized test execution framework targeting APIs across AWS EKS and GCP GKE Autopilot.',
-        notes: [
-          'AWS execution path uses ECS Fargate RunTask with S3 artifact/report publishing.',
-          'GCP execution path uses Cloud Run Jobs with Direct VPC Egress and GCS report storage.',
-          'Maintains a shared container image contract so test suites remain portable across clouds.'
-        ],
-        tags: ['AWS EKS', 'GKE Autopilot', 'ECS Fargate RunTask', 'Cloud Run Jobs', 'Direct VPC Egress', 'S3', 'GCS']
-      },
-      'db-obs': {
-        badge: 'HA, Observability & SecOps',
-        title: 'Database & Observability Engineering',
-        summary: 'High-availability database design, structured log pipelines, secrets authentication, and Kubernetes troubleshooting.',
-        notes: [
-          'Designed GCP Cloud SQL MySQL high availability architecture for resilient stateful workloads.',
-          'Built Datadog log parsing pipelines using structured JSON and Grok remappers for faster incident response.',
-          'Implemented HashiCorp Vault JWT authentication and led EKS/Helm debugging across production clusters.'
-        ],
-        tags: ['GCP Cloud SQL', 'MySQL HA', 'Datadog', 'Grok Remappers', 'HashiCorp Vault', 'JWT Auth', 'EKS', 'Helm']
-      }
-    };
-
-    // Toast notification helper
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msg = document.getElementById('toast-message');
-      msg.textContent = message;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2400);
-    }
-
-    // Safe clipboard copy using execCommand fallback
-    function copyEmail() {
-      const tempInput = document.createElement('input');
-      tempInput.value = EMAIL_PLACEHOLDER;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied ' + EMAIL_PLACEHOLDER + ' (update in index.html)');
-      } catch (err) {
-        showToast('Email: ' + EMAIL_PLACEHOLDER);
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
-    document.getElementById('footer-email-btn').addEventListener('click', copyEmail);
-
-    // Filter tabs logic
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    const homeLabCard = document.getElementById('home-lab');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => {
-          b.classList.remove('bg-cyanAccent/15', 'text-cyanAccent', 'font-semibold');
-          b.classList.add('text-gray-400', 'font-medium');
-        });
-        btn.classList.add('bg-cyanAccent/15', 'text-cyanAccent', 'font-semibold');
-        btn.classList.remove('text-gray-400', 'font-medium');
-
-        projectCards.forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-
-        if (filter === 'homelab' && homeLabCard) {
-          homeLabCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          homeLabCard.classList.add('ring-2', 'ring-emeraldAccent/60');
-          setTimeout(() => homeLabCard.classList.remove('ring-2', 'ring-emeraldAccent/60'), 1800);
-        }
-      });
-    });
-
-    // Modal logic
-    const modal = document.getElementById('project-modal');
-    const modalClose = document.getElementById('modal-close');
-    const modalBadge = document.getElementById('modal-badge');
-    const modalTitle = document.getElementById('modal-title');
-    const modalSummary = document.getElementById('modal-summary');
-    const modalNotes = document.getElementById('modal-notes');
-    const modalTags = document.getElementById('modal-tags');
-
-    function openModal(projectKey) {
-      const data = PROJECT_DETAILS[projectKey];
-      if (!data) return;
-
-      modalBadge.textContent = data.badge;
-      modalTitle.textContent = data.title;
-      modalSummary.textContent = data.summary;
-
-      modalNotes.innerHTML = '';
-      data.notes.forEach((note) => {
-        const li = document.createElement('li');
-        li.textContent = note;
-        modalNotes.appendChild(li);
-      });
-
-      modalTags.innerHTML = '';
-      data.tags.forEach((tag) => {
-        const span = document.createElement('span');
-        span.className = 'rounded-lg border border-cardBorder bg-bgBase px-2.5 py-1 font-mono text-[11px] text-cyanAccent';
-        span.textContent = tag;
-        modalTags.appendChild(span);
-      });
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    projectCards.forEach((card) => {
-      card.addEventListener('click', () => {
-        openModal(card.getAttribute('data-project'));
-      });
-    });
-
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-  </script>
 </body>
 </html>
